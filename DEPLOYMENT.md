@@ -1,7 +1,7 @@
 # GitHub Pages
 
 1. In repository Settings → Pages, select **GitHub Actions** as the source.
-2. Push changes to `main`. The **Deploy to GitHub Pages** workflow uploads the static site and deploys it automatically. You can also select **Run workflow** from its Actions page.
+2. Open a pull request targeting `main` to run the Node.js checks. When changes reach `main`, **Check and deploy to GitHub Pages** runs the same checks before deploying the static site. You can also select **Run workflow** from its Actions page.
 3. Wait for the workflow to succeed, then open https://perryong.github.io/SG-kopitiam-lab/.
 
 Relative paths support repository subpaths. There is no backend, API key or build step. Keep every module and vendor file together.

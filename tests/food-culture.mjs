@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {foods,foodsFor,foodGroups,foodTranslations} from '../data/food.js';
 import {translate} from '../translations.js';
 assert.equal(foods.length,19);
@@ -20,4 +20,10 @@ for(const f of foods){
 }
 assert.equal(foods.find(f=>f.id==='kaya-toast').href,'#breakfast');
 for(const [en] of foodTranslations)for(const lang of ['zh','ja'])assert.notEqual(translate(en,lang),en,`${lang}: ${en}`);
-console.log('Food catalogue, filters, breakfast link and translations passed.');
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const cards=readFileSync(new URL('../food.js',import.meta.url),'utf8');
+assert.match(html,/id="food-grid"/,'The food catalogue needs its grid.');
+assert.match(html,/src="food\.js"/,'The food catalogue needs its script.');
+assert.doesNotMatch(html,/food-(?:kitchen|scene)|kitchen-(?:dish|play|progress)/,'The page must omit the retired food viewer, its controls and links.');
+assert.doesNotMatch(cards,/food-prepare|prepare-food|Prepare in 3D/,'Food cards must omit the retired preparation action.');
+console.log('Food catalogue, filters, breakfast link, translations and viewer removal passed.');
