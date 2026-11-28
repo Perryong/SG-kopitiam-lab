@@ -1,23 +1,6 @@
-import {preparationTranslations} from './data/preparations.js';
 import {foodTranslations} from './data/food.js';
 // English source text is the key; the two columns are Simplified Chinese and Japanese.
 const entries=`
-Prepare in 3D|三维制作|3Dで作る
-FROM INGREDIENTS TO THE TABLE|从食材到餐桌|食材から食卓へ
-Make a hawker favourite.|制作小贩美食。|ホーカーの人気料理を作ろう。
-Choose a dish|选择美食|料理を選ぶ
-Choose a dish to explore its preparation.|选择一道美食，探索制作过程。|料理を選んで調理の流れを見てみましょう。
-Follow the ingredients, explore each step, or play the whole sequence.|跟随食材，探索每个步骤，或播放完整过程。|食材を追い、各手順を確認したり、全体を再生したりできます。
-Dish preparation steps|美食制作步骤|料理の調理手順
-Make this dish|制作这道美食|この料理を作る
-Ready to serve|可以上桌了|できあがり
-Dish preparation progress|美食制作进度|調理の進行状況
-Reset dish & view|重置美食与视角|料理と視点をリセット
-A stylised preparation illustration. Ingredients may be pre-cooked; animation speed does not represent cooking time.|风格化制作示意。食材可能已预先煮熟；动画速度不代表实际烹饪时间。|調理の流れを表すイラストです。調理済みの食材も含み、再生速度は実際の調理時間を示しません。
-The 3D kitchen needs WebGL. You can still explore the illustrated food cards.|三维厨房需要WebGL。您仍可浏览美食插图卡片。|3DキッチンにはWebGLが必要です。料理のイラストカードは引き続きご覧いただけます。
-Interactive food preparation. Drag to rotate and scroll to zoom.|互动美食制作。拖动旋转，滚动缩放。|料理作りの3D表示。ドラッグで回転、スクロールで拡大縮小。
-The 3D kitchen was interrupted. Reload to restore it.|三维厨房已中断。请刷新恢复。|3Dキッチンが中断されました。再読み込みしてください。
-
 Food culture|饮食文化|食文化
 MANY ROOTS · ONE SHARED TABLE|多元渊源 · 同桌共享|多彩なルーツ・ひとつの食卓
 Singapore’s Hawker Table|新加坡小贩餐桌|シンガポールのホーカー食卓
@@ -310,7 +293,7 @@ Milo Gah Dai|多甜美禄|甘めのミロ
 Milo Peng|冰美禄|アイスミロ
 `;
 for(const line of names.trim().split('\n')){const [en,zh,ja]=line.split('|');dictionary.set(en,{zh:`${zh}（${en}）`,ja:`${ja}（${en}）`});}
-for(const [en,zh,ja] of [...foodTranslations,...preparationTranslations])dictionary.set(en,{zh,ja});
+for(const [en,zh,ja] of foodTranslations)dictionary.set(en,{zh,ja});
 export function translate(text,language){
  if(!['zh','ja'].includes(language))return text;
  const source=text.trim(),entry=dictionary.get(source);

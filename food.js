@@ -17,7 +17,6 @@ for(const food of foods){
   const paragraph=document.createElement('p');paragraph.textContent=value;body.append(heading,paragraph);
  }
  if(food.href){const link=document.createElement('a');link.href=food.href;link.textContent='Explore the 3D breakfast ↗';body.append(link);}
- if(!food.href){const make=document.createElement('button');make.type='button';make.className='food-prepare';make.textContent='Prepare in 3D';make.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('prepare-food',{detail:food.id})));body.append(make);}
  card.append(body);grid.append(card);
 }
 for(const [group,label] of Object.entries(foodGroups)){
