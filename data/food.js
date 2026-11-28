@@ -1,4 +1,4 @@
-// Selection: Migrationology's 25-entry Singapore food guide. Original concise notes.
+// The original selection draws on Migrationology. Sources for later additions are in README.md.
 // Cultural context: NHB Roots, Serving Up a Legacy; ingredient cross-check: Singaporean cuisine.
 export const foodTranslations=[];
 const text=value=>{const row=value.split('|');foodTranslations.push(row);return row[0];};
@@ -25,7 +25,11 @@ const rows=[
  ['nasi-lemak','rice',4,3,'Nasi Lemak|椰浆饭|ナシレマ','Coconut rice, sambal, anchovies|椰浆饭、参巴、江鱼仔|ココナッツライス・サンバル・小魚','Fragrant, spicy|芳香微辣|香り豊かでスパイシー','Malay roots, enjoyed beyond breakfast.|马来渊源，不止早餐。|マレーのルーツ。朝食以外にも親しまれる。'],
  ['chilli-crab','seafood',5,1,'Chilli Crab|辣椒螃蟹|チリクラブ','Crab, tomato-chilli sauce, egg, mantou|螃蟹、番茄辣椒酱、鸡蛋、馒头|蟹・トマトチリソース・卵・マントウ','Sweet, tangy, gently spicy|甜酸、微辣|甘酸っぱく、ほどよい辛さ','A hands-on shared feast.|动手剥蟹，共享盛宴。|手を使って楽しむシェアのごちそう。'],
  ['sambal-stingray','seafood',5,2,'Sambal Stingray|参巴魔鬼鱼|サンバル・スティングレイ','Stingray, sambal, banana leaf|魔鬼鱼、参巴、香蕉叶|エイ・サンバル・バナナの葉','Fiery, smoky|香辣、炭香|辛味と香ばしさ','A classic hawker barbecue order.|小贩烧烤的经典选择。|ホーカーのバーベキューの定番。'],
- ['fish-head-curry','seafood',5,3,'Fish Head Curry|咖喱鱼头|フィッシュヘッドカレー','Fish head, curry, vegetables|鱼头、咖喱、蔬菜|魚の頭・カレー・野菜','Tangy, spiced|酸香、香料浓|酸味とスパイス','Indian and Chinese tastes intersect.|印度与华人口味交汇。|インドと中華の味覚が交わる料理。']
+ ['fish-head-curry','seafood',5,3,'Fish Head Curry|咖喱鱼头|フィッシュヘッドカレー','Fish head, curry, vegetables|鱼头、咖喱、蔬菜|魚の頭・カレー・野菜','Tangy, spiced|酸香、香料浓|酸味とスパイス','Indian and Chinese tastes intersect.|印度与华人口味交汇。|インドと中華の味覚が交わる料理。'],
+ ['roti-prata','snacks',6,0,'Roti Prata|印度煎饼|ロティプラタ','Wheat flour, oil or ghee, curry for dipping|小麦粉、油或酥油、蘸饼用的咖喱|小麦粉・油またはギー・つけ合わせのカレー','Crisp edges, soft flaky layers|边缘焦脆，饼心柔软起层|縁はカリッと、中は薄い層が重なる','At the prata stall, ask for kosong for a plain prata or telur for one with egg.|在煎饼摊点单时，kosong 是原味，telur 是加蛋。|屋台で注文するとき、コソンはプレーン、トゥロールは卵入り。'],
+ ['mee-rebus','noodles',6,1,'Mee Rebus|马来卤面|ミー・ルブス','Yellow wheat noodles, sweet potato gravy, egg, lime|黄面、番薯卤汁、鸡蛋、酸柑|黄色い小麦麺・サツマイモのあん・卵・ライム','Thick, gently sweet gravy with a squeeze of lime|卤汁浓稠微甜，挤入酸柑更清爽|とろりと甘みのあるあんにライムの酸味','At Malay food stalls, the gravy coats the noodles. Mix in the lime just before eating.|马来摊位的这道面裹着浓卤，吃前挤入酸柑拌匀。|マレー料理の屋台で親しまれるひと皿。食べる直前にライムを搾り、あんを麺に絡める。'],
+ ['chwee-kueh','snacks',6,2,'Chwee Kueh|水粿|チュイ・クエ','Rice flour, preserved radish, sambal|米粉、菜脯、参巴辣椒酱|米粉・刻んだ干し大根の漬物・サンバル','Soft rice cakes with a salty, crunchy topping|粿身嫩滑，菜脯咸香爽脆|なめらかな生地に、塩気のある歯ごたえのよい具','For this Teochew breakfast, hawkers steam the cakes in small cups and spoon fried chye poh over each one.|这道潮州早餐用小碗蒸成，每个水粿都舀上一勺炒香的菜脯。|潮州系の朝ごはん。小さな器で蒸した米粉の生地に、炒めた大根の漬物をのせる。'],
+ ['chendol','sweets',6,3,'Chendol|煎蕊|チェンドル','Shaved ice, pandan jelly, coconut milk, gula melaka|刨冰、班兰粉条、椰奶、椰糖|かき氷・パンダンゼリー・ココナッツミルク・パームシュガー','Cold and creamy with dark palm sugar syrup|冰凉柔滑，带着椰糖浆的浓香|ひんやりまろやかで、パームシュガーのこくがある','Look for the short green strands at dessert stalls. Stir them through the melting ice and coconut milk.|甜品摊上，那一条条绿色粉条最容易认。吃时把粉条、渐融的刨冰和椰奶拌匀。|デザート屋台では短い緑色のゼリーが目印。溶けかけの氷とココナッツミルクに混ぜて味わう。']
 ];
 export const foods=rows.map(([id,group,sheet,cell,...copy])=>{
  const [name,ingredients,taste,culture]=copy.map(text);

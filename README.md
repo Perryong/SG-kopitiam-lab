@@ -53,9 +53,11 @@ The Others menu follows [Kaffe & Toast’s beverage menu](https://www.kaffeandto
 Run all checks: `for t in tests/*.mjs; do node "$t" || exit 1; done`.
 
 ## Singapore’s Hawker Table
-Use **Food culture** in the navigation to explore 19 dishes and food traditions selected from [Migrationology’s Singapore food guide](https://migrationology.com/singapore-food/). Filter the cards, then expand one for ingredients, flavour and a short cultural note. Kaya Toast Breakfast links back to the interactive breakfast scene. English, Chinese and Japanese are supported through the existing language switch.
+Use **Food culture** in the navigation to explore 23 dishes and food traditions. The original 19 were selected from [Migrationology’s Singapore food guide](https://migrationology.com/singapore-food/). Filter the cards, then expand one for ingredients, flavour and a short cultural note. Kaya Toast Breakfast links back to the interactive breakfast scene. English, Chinese and Japanese are supported through the existing language switch.
 
 `data/food.js` holds the catalogue and translations; `food.js` renders native expandable cards. Six Higgsfield-generated sheets (`assets/food-1.png` through `food-6.png`) provide 24 illustrations, displayed as individual quadrants with CSS. The existing breakfast illustration completes the collection. These are static 3D-style illustrations, not rotatable models. Ingredients and preparation vary; the cards are a cultural introduction, not official recipes or dietary guidance.
+
+The seventh illustration sheet, `assets/food-7.png`, adds roti prata, mee rebus, chwee kueh and chendol. It was generated with OpenAI image generation. Dish notes draw on [Visit Singapore’s local food guide](https://www.visitsingapore.com/things-to-do/dining/local-food-and-drinks/), the [Singapore Food Guide](https://www.visitsingapore.com/content/dam/desktop/global/deals/hk/Singapore_Food_Guide_PDF.pdf) and [NLB’s hawker collection](https://curiocity.nlb.gov.sg/digital-stories/our-hawkers-through-time/documenting-our-hawker-culture-and-heritage/).
 
 Additional context: [National Heritage Board, Serving Up a Legacy](https://www.roots.gov.sg/stories-landing/stories/Serving-Up-a-Legacy) and [Singaporean cuisine](https://en.wikipedia.org/wiki/Singaporean_cuisine). Original concise descriptions are used; restaurant prices and opening hours are not reproduced.
 

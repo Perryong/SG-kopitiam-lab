@@ -2,10 +2,16 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {foods,foodsFor,foodGroups,foodTranslations} from '../data/food.js';
 import {translate} from '../translations.js';
-assert.equal(foods.length,19);
-assert.equal(new Set(foods.map(f=>f.id)).size,19);
-assert.equal(foodsFor('all').length,19);
-assert.deepEqual(foodsFor('sweets').map(f=>f.id),['ice-kacang']);
+assert.equal(foods.length,23);
+assert.equal(new Set(foods.map(f=>f.id)).size,23);
+assert.equal(foodsFor('all').length,23);
+assert.deepEqual(foodsFor('sweets').map(f=>f.id),['ice-kacang','chendol']);
+for(const [id,group,cell] of [['roti-prata','snacks',0],['mee-rebus','noodles',1],['chwee-kueh','snacks',2],['chendol','sweets',3]]){
+ const dish=foodsFor(group).find(f=>f.id===id);
+ assert.ok(dish,id);
+ assert.equal(dish.image,'assets/food-7.png');
+ assert.equal(dish.cell,cell);
+}
 assert.ok(foodsFor('seafood').some(f=>f.id==='fish-head-curry'));
 for(const id of ['yong-tau-foo','peranakan','zi-char','durian','fish-bee-hoon','murtabak'])assert.ok(!foods.some(f=>f.id===id),id);
 assert.equal(foods.find(f=>f.id==='chilli-crab').name,'Chilli Crab');
