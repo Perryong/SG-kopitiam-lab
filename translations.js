@@ -319,7 +319,7 @@ export function translate(text,language){
   if((match=source.match(/^(\d+) food stories$/)))result=language==='zh'?`${match[1]}个美食故事`:`${match[1]}の食のストーリー`;
   else if((match=source.match(/^Step (\d+\/\d+) · (.+)$/)))result=`${language==='zh'?'步骤':'手順'} ${match[1]} · ${translate(match[2],language)}`;
   else if((match=source.match(/^(\d+)\. (.+)$/)))result=`${match[1]}. ${translate(match[2],language)}`;
-  else if((match=source.match(/^(\d+) (styles|ways to order)$/)))result=language==='zh'?`${match[1]}种点法`:`${match[1]}種類の飲み方`;
+  else if((match=source.match(/^(\d+) (styles?|ways to order)$/)))result=language==='zh'?`${match[1]}种点法`:`${match[1]}種類の飲み方`;
   else if((match=source.match(/^(\d+) (g|ml|cubes|pieces)$/)))result=`${match[1]} ${{zh:{g:'克',ml:'毫升',cubes:'块',pieces:'片／个'},ja:{g:'g',ml:'ml',cubes:'個',pieces:'個'}}[language][match[2]]}`;
   else if((match=source.match(/^Paired with (.+)$/)))result=language==='zh'?`搭配${translate(match[1],language)}`:`${translate(match[1],language)}と一緒に`;
   else if((match=source.match(/^Your supplied (.+) ordering guide$/)))result=language==='zh'?`您提供的${translate(match[1],language)}点单指南`:`提供された${translate(match[1],language)}の注文ガイド`;

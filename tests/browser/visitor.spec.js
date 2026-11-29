@@ -12,9 +12,10 @@ test('choose and prepare a drink, then play and reset breakfast', async ({ page 
   if (await chooser.isVisible() && !(await page.locator('#menu-list').isVisible())) {
     await chooser.click();
   }
-  const option = page.locator('#menu-list button').nth(1);
-  const name = await option.locator('strong').innerText();
-  await option.click();
+  await page.locator('[data-filter="iced"]').click();
+  await expect(page.locator('#style-count')).toHaveText('1 style');
+  const name = 'Iced Teh';
+  await page.locator('#menu-list').getByRole('button', { name: /Iced Teh/ }).click();
   await expect(page.locator('#glass-name')).toHaveText(name);
   await page.locator('#make').click();
   await expect(page.locator('#progress-text')).not.toHaveText('100%');

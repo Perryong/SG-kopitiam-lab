@@ -9,7 +9,7 @@ for(const food of foods){
  art.append(image);
  const group=document.createElement('span');group.className='food-kind';group.textContent=foodGroups[food.group];
  const title=document.createElement('h3');title.textContent=food.name;
- const label=document.createElement('div');label.className='food-label';label.append(group,title);
+ const label=document.createElement('div');label.append(group,title);
  const cue=document.createElement('span');cue.className='food-cue';cue.setAttribute('aria-hidden','true');
  summary.append(art,label,cue);card.append(summary);
  const body=document.createElement('div');body.className='food-story';
