@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {translate} from '../translations.js';
 import {recipes,ingredients,categories} from '../recipes.js';
 for(const language of ['zh','ja']){
+ assert.equal(translate('\n  ',language),'\n  ','Layout whitespace must survive language changes');
  for(const text of [...recipes.flatMap(r=>[r.name,r.desc,r.note]),...Object.values(ingredients).flatMap(i=>[i.name,i.verb]),...Object.values(categories).map(c=>c.desc)].filter(Boolean)){
   assert.notEqual(translate(text,language),text,`${language}: missing ${text}`);
  }

@@ -8,8 +8,12 @@ import {createGarnishes} from './garnishes.js';
 const $=s=>document.querySelector(s),host=$('#scene');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const phone=matchMedia('(max-width:650px)');
-$('#recipe-details').open=!phone.matches;
-phone.addEventListener('change',()=>$('#recipe-details').open=!phone.matches);
+const menu=$('#drink-menu'),recipeDetails=$('#recipe-details');
+function setDisclosureDefaults(){
+ menu.open=recipeDetails.open=!phone.matches;
+}
+setDisclosureDefaults();
+phone.addEventListener('change',setDisclosureDefaults);
 const state={recipe:recipes[0],progress:1,playing:false,speed:1,mixed:false,mix:0,filter:'all',category:'kopi',step:'',stirTime:-1};
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){$('#loading').textContent='The 3D glass needs WebGL. Enable hardware acceleration or try another browser.';throw e;}
@@ -48,9 +52,30 @@ const topping=mesh(toppingGeometry,new THREE.MeshStandardMaterial({color:0x6b3d2
 const steam=[];for(let i=0;i<3;i++){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(24*3),3));const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.4,depthWrite:false}));root.add(line);steam.push(line);}
 const shadow=mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.1}),0,-.04,0,scene);shadow.rotation.x=-Math.PI/2;shadow.receiveShadow=true;
 let width=1,height=1;function resize(){width=host.clientWidth;height=host.clientHeight;renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(host);resize();
-function renderMenu(){const list=$('#menu-list');list.replaceChildren();recipes.forEach((r,i)=>{if(r.category!==state.category||(state.filter!=='all'&&r.family!==state.filter))return;const b=document.createElement('button');b.className='drink-option'+(r.id===state.recipe.id?' active':'');b.setAttribute('aria-pressed',String(r.id===state.recipe.id));b.innerHTML=`<span class="number">${String(recipes.filter(x=>x.category===r.category).indexOf(r)+1).padStart(2,'0')}</span><span><strong>${r.name}</strong><small>${r.family==='iced'?'Over ice':r.amounts.condensed?'Condensed milk':r.amounts.evaporated?'Evaporated milk':'No extra milk'}</small></span><span class="dot"></span>`;b.addEventListener('click',()=>selectRecipe(r));list.append(b);});}
+function renderMenu(){
+ const list=$('#menu-list');
+ list.replaceChildren();
+ for(const r of recipes){
+  if(r.category!==state.category||(state.filter!=='all'&&r.family!==state.filter))continue;
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='drink-option';
+  button.dataset.recipeId=r.id;
+  button.setAttribute('aria-pressed',String(r.id===state.recipe.id));
+  button.innerHTML=`<strong>${r.name}</strong><small>${r.family==='iced'?'Over ice':r.amounts.condensed?'Condensed milk':r.amounts.evaporated?'Evaporated milk':'No extra milk'}</small>`;
+  button.addEventListener('click',()=>{
+   selectRecipe(r);
+   if(phone.matches){
+    menu.open=false;
+    menu.querySelector('summary').focus({preventScroll:true});
+   }
+  });
+  list.append(button);
+ }
+ if(!list.childElementCount)list.textContent='No drinks match this filter.';
+}
 function setView(mixed){state.mixed=mixed;state.stirTime=mixed&&!reduced.matches?0:-1;state.mix=mixed&&reduced.matches?1:0;if(mixed){state.playing=false;updateUI();}$('#mixed').classList.toggle('active',mixed);$('#layers').classList.toggle('active',!mixed);$('#mixed').setAttribute('aria-pressed',String(mixed));$('#layers').setAttribute('aria-pressed',String(!mixed));$('#view-note').textContent=mixed?'Blended colour is illustrative':'Separated layers for illustration';}
-function selectRecipe(r){state.recipe=r;state.stirTime=-1;state.mix=0;state.mixed=false;setView(false);state.progress=1;state.playing=false;state.step='';$('#glass-name').textContent=r.name;$('#glass-number').textContent=String(recipes.filter(x=>x.category===r.category).indexOf(r)+1).padStart(2,'0');$('#glass-desc').textContent=r.desc;$('#recipe-title').textContent=r.name;$('#recipe-desc').textContent=r.desc;$('#temperature').textContent=r.amounts.ice?'ICED / 冰':'HOT / 热';$('#recipe-note').textContent=r.note;const list=$('#ingredient-list');list.replaceChildren();for(const k of stagesFor(r)){const row=document.createElement('div');row.className='ingredient';row.innerHTML=`<span class="swatch" style="background:${ingredients[k].color}"></span><span>${ingredients[k].name}</span><span class="amount">${r.amounts[k]} ${ingredients[k].unit}</span>`;list.append(row);}const stepList=$('#step-list');stepList.replaceChildren();const stages=stagesFor(r);stages.forEach((k,i)=>{const b=document.createElement('button');b.textContent=`${i+1}. ${ingredients[k].name}`;b.addEventListener('click',()=>{setView(false);state.playing=false;state.progress=(i+.55)/stages.length;updateUI();});stepList.append(b);});renderMenu();updateUI();document.dispatchEvent(new CustomEvent('drink-selected',{detail:r}));}
+function selectRecipe(r){state.recipe=r;state.stirTime=-1;state.mix=0;state.mixed=false;setView(false);state.progress=1;state.playing=false;state.step='';$('#glass-name').textContent=r.name;$('#recipe-desc').textContent=r.desc;$('#temperature').textContent=r.amounts.ice?'ICED / 冰':'HOT / 热';$('#recipe-note').textContent=r.note;const list=$('#ingredient-list');list.replaceChildren();for(const k of stagesFor(r)){const row=document.createElement('div');row.className='ingredient';row.innerHTML=`<span class="swatch" style="background:${ingredients[k].color}"></span><span>${ingredients[k].name}</span><span class="amount">${r.amounts[k]} ${ingredients[k].unit}</span>`;list.append(row);}const stepList=$('#step-list');stepList.replaceChildren();const stages=stagesFor(r);stages.forEach((k,i)=>{const b=document.createElement('button');b.textContent=`${i+1}. ${ingredients[k].name}`;b.addEventListener('click',()=>{setView(false);state.playing=false;state.progress=(i+.55)/stages.length;updateUI();});stepList.append(b);});for(const option of $('#menu-list').children)option.setAttribute('aria-pressed',String(option.dataset.recipeId===r.id));updateUI();document.dispatchEvent(new CustomEvent('drink-selected',{detail:r}));}
 function updateUI(){const stages=stagesFor(state.recipe),i=Math.min(stages.length-1,Math.floor(state.progress*stages.length));const text=state.progress>=1?'Ingredients added · select Stirred to mix':`Step ${i+1}/${stages.length} · ${ingredients[stages[i]].verb}`;if(text!==state.step){$('#step-status').textContent=text;state.step=text;}$('#progress').value=Math.round(state.progress*1000);$('#progress-text').textContent=Math.round(state.progress*100)+'%';$('#play').textContent=state.playing?'Ⅱ':'▶';$('#play').setAttribute('aria-label',state.playing?'Pause preparation':state.progress>=1?'Replay preparation':'Continue preparation');$('#step-list').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('current',j===i&&state.progress<1));}
 function start(){if(phone.matches){$('#recipe-details').open=false;$('.stage').scrollIntoView({block:'start',behavior:'instant'});}state.progress=0;state.playing=true;state.step='';setView(false);updateUI();}
 $('#make').addEventListener('click',start);$('#play').addEventListener('click',()=>{if(state.progress>=1)start();else {if(state.mixed)setView(false);state.playing=!state.playing;updateUI();}});$('#progress').addEventListener('input',e=>{setView(false);state.playing=false;state.progress=Number(e.target.value)/1000;updateUI();});$('#speed').addEventListener('change',e=>state.speed=Number(e.target.value));$('#layers').addEventListener('click',()=>setView(false));$('#mixed').addEventListener('click',()=>setView(true));$('#reset-camera').addEventListener('click',resetCamera);document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{state.filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});renderMenu();}));
@@ -64,6 +89,7 @@ function selectCategory(category){
  const referenceImage=$('#reference-image');referenceImage.hidden=!info.reference;if(info.reference){referenceImage.src=info.reference;referenceImage.alt=category==='others'?'Illustrated guide to 12 other kopitiam drinks':'Your supplied '+info.name+' ordering guide';}else{referenceImage.removeAttribute('src');referenceImage.alt='';}
  document.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===category)));
  document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b.dataset.filter==='all');b.setAttribute('aria-pressed',String(b.dataset.filter==='all'));});
+ renderMenu();
  selectRecipe(recipes.find(r=>r.category===category));
 }
 document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>selectCategory(b.dataset.category)));
