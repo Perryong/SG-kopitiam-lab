@@ -4,13 +4,14 @@ for(const food of foods){
  const card=document.createElement('details');card.className='food-card';card.id='food-'+food.id;card.dataset.foodGroup=food.group;
  const summary=document.createElement('summary');
  const art=document.createElement('span');art.className='food-art';
- const image=document.createElement('img');image.src=food.image;image.alt=food.name;image.loading='lazy';image.decoding='async';image.width=1024;image.height=1024;
+ const image=document.createElement('img');image.src=food.image;image.alt='';image.loading='lazy';image.decoding='async';image.width=1024;image.height=1024;
  if(food.cell!==null){image.className='food-sheet';image.style.left=-(food.cell%2)*100+'%';image.style.top=-Math.floor(food.cell/2)*100+'%';}
  art.append(image);
  const group=document.createElement('span');group.className='food-kind';group.textContent=foodGroups[food.group];
  const title=document.createElement('h3');title.textContent=food.name;
- const cue=document.createElement('span');cue.className='food-cue';cue.textContent='Explore this dish';
- summary.append(art,group,title,cue);card.append(summary);
+ const label=document.createElement('div');label.append(group,title);
+ const cue=document.createElement('span');cue.className='food-cue';cue.setAttribute('aria-hidden','true');
+ summary.append(art,label,cue);card.append(summary);
  const body=document.createElement('div');body.className='food-story';
  for(const [label,value] of [['Key ingredients',food.ingredients],['Flavour & texture',food.taste],['At the table',food.culture]]){
   const heading=document.createElement('h4');heading.textContent=label;

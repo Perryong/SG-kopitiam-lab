@@ -1,6 +1,21 @@
 import {foodTranslations} from './data/food.js';
 // English source text is the key; the two columns are Simplified Chinese and Japanese.
 const entries=`
+Drag to turn · Pinch to zoom|拖动旋转 · 双指缩放|ドラッグで回転・ピンチで拡大縮小
+Skip to main content|跳到主要内容|メインコンテンツへ移動
+Drinks|饮品|ドリンク
+Breakfast|早餐|朝食
+Hawker Table|小贩餐桌|ホーカー食卓
+Singapore map|新加坡地图|シンガポールの地図
+Explore seven layers of the island.|通过七个地图图层探索新加坡。|7つの地図レイヤーで島を探索できます。
+Choose a drink and watch how it’s made.|选一杯饮品，看看它是怎么制作的。|ドリンクを選んで、作り方を見てみましょう。
+Choose a drink|选择饮品|ドリンクを選ぶ
+No drinks match this filter.|此筛选条件下没有饮品。|条件に合うドリンクがありません。
+Kopitiam vocabulary|咖啡店点单用语|コピティアムの注文用語
+Nanyang breakfast|南洋早餐|南洋の朝食
+Kaya toast, soft-boiled eggs and your favourite drink.|咖椰吐司、半熟蛋和你喜欢的饮品。|カヤトースト、半熟卵、お好きなドリンク。
+Breakfast steps|早餐制作步骤|朝食の手順
+The animation starts with soft-boiled eggs.|动画从煮好的半熟蛋开始。|アニメーションは半熟卵から始まります。
 Food culture|饮食文化|食文化
 MANY ROOTS · ONE SHARED TABLE|多元渊源 · 同桌共享|多彩なルーツ・ひとつの食卓
 Singapore’s Hawker Table|新加坡小贩餐桌|シンガポールのホーカー食卓
@@ -296,13 +311,15 @@ for(const line of names.trim().split('\n')){const [en,zh,ja]=line.split('|');dic
 for(const [en,zh,ja] of foodTranslations)dictionary.set(en,{zh,ja});
 export function translate(text,language){
  if(!['zh','ja'].includes(language))return text;
- const source=text.trim(),entry=dictionary.get(source);
+ const source=text.trim();
+ if(!source)return text;
+ const entry=dictionary.get(source);
  let result=entry?.[language],match;
  if(result===undefined){
   if((match=source.match(/^(\d+) food stories$/)))result=language==='zh'?`${match[1]}个美食故事`:`${match[1]}の食のストーリー`;
   else if((match=source.match(/^Step (\d+\/\d+) · (.+)$/)))result=`${language==='zh'?'步骤':'手順'} ${match[1]} · ${translate(match[2],language)}`;
   else if((match=source.match(/^(\d+)\. (.+)$/)))result=`${match[1]}. ${translate(match[2],language)}`;
-  else if((match=source.match(/^(\d+) (styles|ways to order)$/)))result=language==='zh'?`${match[1]}种点法`:`${match[1]}種類の飲み方`;
+  else if((match=source.match(/^(\d+) (styles?|ways to order)$/)))result=language==='zh'?`${match[1]}种点法`:`${match[1]}種類の飲み方`;
   else if((match=source.match(/^(\d+) (g|ml|cubes|pieces)$/)))result=`${match[1]} ${{zh:{g:'克',ml:'毫升',cubes:'块',pieces:'片／个'},ja:{g:'g',ml:'ml',cubes:'個',pieces:'個'}}[language][match[2]]}`;
   else if((match=source.match(/^Paired with (.+)$/)))result=language==='zh'?`搭配${translate(match[1],language)}`:`${translate(match[1],language)}と一緒に`;
   else if((match=source.match(/^Your supplied (.+) ordering guide$/)))result=language==='zh'?`您提供的${translate(match[1],language)}点单指南`:`提供された${translate(match[1],language)}の注文ガイド`;

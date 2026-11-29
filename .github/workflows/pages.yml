@@ -24,6 +24,12 @@ jobs:
         with:
           node-version: '24'
       - run: node --test tests/*.mjs
+      - name: Test visitor journeys in Chromium
+        working-directory: tests/browser
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm test
 
   deploy:
     needs: test

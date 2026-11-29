@@ -53,7 +53,7 @@ The Others menu follows [Kaffe & Toast’s beverage menu](https://www.kaffeandto
 Run all checks: `for t in tests/*.mjs; do node "$t" || exit 1; done`.
 
 ## Singapore’s Hawker Table
-Use **Food culture** in the navigation to explore 23 dishes and food traditions. The original 19 were selected from [Migrationology’s Singapore food guide](https://migrationology.com/singapore-food/). Filter the cards, then expand one for ingredients, flavour and a short cultural note. Kaya Toast Breakfast links back to the interactive breakfast scene. English, Chinese and Japanese are supported through the existing language switch.
+Use **Hawker Table** in the navigation to explore 23 dishes and food traditions. The original 19 were selected from [Migrationology’s Singapore food guide](https://migrationology.com/singapore-food/). Filter the cards, then expand one for ingredients, flavour and a short cultural note. Kaya Toast Breakfast links back to the interactive breakfast scene. English, Chinese and Japanese are supported through the existing language switch.
 
 `data/food.js` holds the catalogue and translations; `food.js` renders native expandable cards. Six Higgsfield-generated sheets (`assets/food-1.png` through `food-6.png`) provide 24 illustrations, displayed as individual quadrants with CSS. The existing breakfast illustration completes the collection. These are static 3D-style illustrations, not rotatable models. Ingredients and preparation vary; the cards are a cultural introduction, not official recipes or dietary guidance.
 
